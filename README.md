@@ -47,6 +47,20 @@ That’s fire 🔥
 loopin... 3
 loopin... 2
 loopin... 1
+
+## 📸 RizzLang Playground Preview
+
+Here’s what the RizzLang Playground looks like in action 👇
+
+![RizzLang Playground Screenshot](./ss1.png)
+(./ss2.png)
+(./ss3.png)
+(./ss4.png)
+(./ss5.png)
+
+
+
+
 ⚙️ How It Works
 The magic happens inside transpiler.js 💅
 It takes your RizzLang code and does a full glow-up into JavaScript:
