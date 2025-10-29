@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light mode: doodle notebook aesthetic with off-white background and blue ink tones */
+  /* 🎨 Base Tones - Light Mode */
+    --background: #FDFEFE; /* crisp white */
+    --foreground: #1a1525; /* deep neutral-violet text for contrast */
+
+    --card: #f9f5ff; /* soft lavender paper */
+    --card-foreground: #1b1326;
+
+    --popover: #ffffff;
+    --popover-foreground: #1b1326;
+
+    /* 💜 Primary - Thistle 400 (lavender with presence) */
+    --primary: #a87ec1;
+    --primary-foreground: #ffffff;
+
+    /* 💖 Secondary - Fairy Tale 400 (stronger pink accent) */
+    --secondary: #ff6ca4;
+    --secondary-foreground: #ffffff;
+
+    /* 💅 Muted (for subtle surfaces) */
+    --muted: #e0d2e9;
+    --muted-foreground: #4b3b5d;
+
+    /* 💫 Accent - Light Sky Blue 400 (vivid pastel blue) */
+    --accent: #50aaff;
+    --accent-foreground: #ffffff;
+
+    /* 💥 Destructive - Carnation Pink 400 */
+    --destructive: #ff5895;
+    --destructive-foreground: #ffffff;
+
+    /* 🩵 Border & Inputs */
+    --border: #d6c2e2;
+    --input: #f5f0f8;
+    --ring: #a2d2ff;
+
+    /* 📊 Charts (pastel hierarchy) */
+    --chart-1: #a87ec1;  /* lavender */
+    --chart-2: #ff6ca4;  /* pink */
+    --chart-3: #50aaff;  /* blue */
+    --chart-4: #ffafcc;  /* soft pink */
+    --chart-5: #bde0fe;  /* light blue */
+
+    --radius: 1.5rem;
+
+    /* 🧭 Sidebar */
+    --sidebar: #ffffff;
+    --sidebar-foreground: #1a1525;
+    --sidebar-primary: #a87ec1;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #50aaff;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #e0d2e9;
+    --sidebar-ring: #a2d2ff;
+}
+
+.dark {
+  /* Dark mode: neon-on-black retro hacker vibe with purple and cyan */
+ --background: black;
+    --foreground: #f2e9f9;
+
+    --card: #24162e;
+    --card-foreground: #f0e6f8;
+
+    --popover: #2a1833;
+    --popover-foreground: #f8eefe;
+
+    --primary: #4e89a1;
+    --primary-foreground: #f5f0f8;
+
+    --secondary: #ff11f3;
+    --secondary-foreground: #fff4f8;
+
+    --muted: #2b1a36;
+    --muted-foreground: #cdb4db;
+
+    --accent: #0f8dfb;
+    --accent-foreground: #f5f0f8;
+
+    --destructive: #ff025f;
+    --destructive-foreground: #fff4f8;
+
+    --border: #57346b;
+    --input: #2b1a36;
+    --ring: #66b6fd;
+
+    --chart-1: #ff6ca4;
+    --chart-2: #cdb4db;
+    --chart-3: #bde0fe;
+    --chart-4: #ffafcc;
+    --chart-5: #a2d2ff;
+
+    --radius: 1.5rem;
+
+    --sidebar: #24162e;
+    --sidebar-foreground: #f5f0f8;
+    --sidebar-primary: #824ea1;
+    --sidebar-primary-foreground: #fff4f8;
+    --sidebar-accent: #0f8dfb;
+    --sidebar-accent-foreground: #fff4f8;
+    --sidebar-border: #57346b;
+    --sidebar-ring: #bde0fe;
+}
+
+@theme inline {
+  /* Comic fonts: Comic Neue for headings, DM Sans for body */
+  --font-sans: "DM Sans", "Comic Neue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Comic-style animations and effects */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.05);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes draw-border {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hand-drawn shadow effect */
+.hand-drawn-shadow {
+  filter: drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.15)) drop-shadow(-1px -1px 0px rgba(0, 0, 0, 0.05));
+}
+
+.dark .hand-drawn-shadow {
+  filter: drop-shadow(3px 3px 8px rgba(139, 92, 246, 0.4)) drop-shadow(-1px -1px 4px rgba(34, 211, 238, 0.3));
+}
+
+/* Sticker button effect */
+.sticker-btn {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.sticker-btn:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.sticker-btn:active {
+  animation: pop 0.3s ease-in-out;
+}
+
+/* Comic bubble borders */
+.comic-bubble {
+  border: 3px solid currentColor;
+  border-radius: 2rem;
+  position: relative;
+  background: var(--card);
+}
+
+.comic-bubble::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 2rem;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.comic-bubble:hover::before {
+  opacity: 1;
+}
+
+/* Sparkle effect for headers */
+.sparkle-text {
+  position: relative;
+  display: inline-block;
+}
+
+.sparkle-text::before,
+.sparkle-text::after {
+  content: "✨";
+  position: absolute;
+  font-size: 1.5rem;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.sparkle-text::before {
+  left: -2rem;
+  animation-delay: 0s;
+}
+
+.sparkle-text::after {
+  right: -2rem;
+  animation-delay: 1s;
+}
+
+/* Paper texture for light mode */
+body:not(.dark) {
+  /* Doodle stars */
+  background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 90% 75%, rgba(168, 85, 247, 0.1) 2px, transparent 2px),
+    /* Grid lines like notebook paper */
+    linear-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.08) 1px, transparent 1px), /* Subtle paper texture */
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.02) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px, 24px 24px, 20px 20px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+}
+
+/* Grid pattern for dark mode */
+.dark body {
+  /* Glowing doodle elements */
+  background-image: radial-gradient(circle at 12% 18%, rgba(139, 92, 246, 0.15) 3px, transparent 3px),
+    radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.15) 3px, transparent 3px),
+    radial-gradient(circle at 18% 85%, rgba(34, 211, 238, 0.15) 3px, transparent 3px),
+    radial-gradient(circle at 92% 78%, rgba(168, 85, 247, 0.15) 3px, transparent 3px),
+    radial-gradient(circle at 45% 45%, rgba(34, 211, 238, 0.08) 2px, transparent 2px),
+    radial-gradient(circle at 65% 30%, rgba(139, 92, 246, 0.08) 2px, transparent 2px), /* Neon grid lines */
+    linear-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+}
