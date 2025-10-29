@@ -116,7 +116,5 @@ Made by Ayush Kumar — fueled by caffeine, chaos, and charisma 💅
 
 “May your code always slay and your bugs stay mid.”
 
-<div align="center">
 ⭐ Drop a star if you caught the vibe! 🌟
 
-</div> ```
